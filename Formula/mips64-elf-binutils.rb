@@ -7,8 +7,8 @@ class Mips64ElfBinutils < Formula
   license all_of: ["GPL-2.0-or-later", "GPL-3.0-or-later", "LGPL-2.0-or-later", "LGPL-3.0-only"]
 
   depends_on "pkgconf" => :build
-  depends_on "zstd"
   depends_on :macos
+  depends_on "zstd"
   uses_from_macos "zlib"
 
   def install
