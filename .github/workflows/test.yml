@@ -1,0 +1,20 @@
+name: Test
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: brew tap retro-meister/n64-dev "$GITHUB_WORKSPACE"
+      - run: brew audit --strict retro-meister/n64-dev/mips64-elf-binutils
+      - run: brew install --build-from-source retro-meister/n64-dev/mips64-elf-binutils
+      - run: brew test retro-meister/n64-dev/mips64-elf-binutils
