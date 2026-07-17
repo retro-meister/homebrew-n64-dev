@@ -12,11 +12,14 @@ class Mips64ElfBinutils < Formula
   uses_from_macos "zlib"
 
   def install
-    args = %w[
+    args = %W[
       --target=mips64-elf
       --with-arch=vr4300
       --with-system-zlib
       --with-zstd
+      --includedir=#{include}/mips64-elf-binutils
+      --infodir=#{info}/mips64-elf-binutils
+      --libdir=#{lib}/mips64-elf-binutils
       --enable-64-bit-bfd
       --disable-debug
       --disable-dependency-tracking
